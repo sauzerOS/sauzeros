@@ -1,5 +1,6 @@
 alsa-lib
 ffmpeg
 gtk+3
+libappindicator
 libusbmuxd
 speex
