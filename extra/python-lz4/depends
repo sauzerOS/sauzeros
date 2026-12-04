@@ -1,0 +1,8 @@
+glibc
+lz4
+python
+python-build make
+python-installer make
+python-pkgconfig make
+python-setuptools-scm make
+python-wheel make

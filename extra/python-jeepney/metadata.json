@@ -1,0 +1,8 @@
+{
+  "url": "https://gitlab.com/takluyver/jeepney",
+  "category": "extra",
+  "description": "Low-level, pure Python DBus protocol wrapper",
+  "info": "",
+  "license": "MIT",
+  "tags": []
+}

@@ -1,0 +1,12 @@
+#!/bin/bash -e
+
+export RUSTUP_TOOLCHAIN=stable
+cargo fetch --locked --target "$(rustc --print host-tuple)"
+export RUSTUP_TOOLCHAIN=stable
+export CARGO_TARGET_DIR=target
+cd python
+maturin build --locked --release --target "$(rustc --print host-tuple)" --strip --compatibility linux
+
+python -m installer -d "${1}" target/wheels/libloot-"$2"*.whl
+
+find "${1}" -type f -name "*.cyclonedx.json" -exec sed -i "s|.|/build|g" {} +

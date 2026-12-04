@@ -1,0 +1,23 @@
+python
+pyside6
+python-pygobject
+python-pillow
+shiboken6
+python-certifi
+python-requests
+python-keyring
+python-secretstorage
+python-cryptography
+python-jeepney
+python-msgpack
+python-lz4
+python-py7zr
+python-zstandard
+python-rarfile
+python-libloot
+python-bsdiff4
+glibc
+libgcc
+sqlite
+rust make
+meson make

@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/python-lz4/python-lz4",
+  "category": "extra",
+  "description": "LZ4 bindings for Python",
+  "info": "",
+  "license": "BSD-3-Clause",
+  "tags": []
+}

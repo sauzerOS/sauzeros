@@ -1,0 +1,42 @@
+#!/bin/bash -e
+
+sed -i 's/import LOOT.loot as loot/import loot/' 'src/LOOT/loot_sorter.py'
+
+pushd "native/amethyst_filegraph" >/dev/null
+export RUSTUP_TOOLCHAIN=stable
+cargo fetch --locked --target host-tuple
+popd >/dev/null
+
+# Build amethyst_filegraph
+pushd "native/amethyst_filegraph" >/dev/null
+export LIBSQLITE3_SYS_USE_PKG_CONFIG=1 # https://github.com/ChrisDKN/Amethyst-Mod-Manager/issues/442#issuecomment-5483308285
+export RUSTUP_TOOLCHAIN=stable
+export CARGO_TARGET_DIR=target
+cargo build --frozen --release --all-features
+cp -f "${CARGO_TARGET_DIR}/release/libamethyst_filegraph.so" "../../src/amethyst_filegraph.abi3.so"
+popd >/dev/null
+
+# Build amethyst laucher
+hokuto-meson build
+meson compile -C build
+meson install -C build --destdir "${1}"
+
+# Fix meson.build dumping everything into `site-packages`
+echo "Correcting install path..."
+
+site_packages=$(python -c "import sysconfig; print(sysconfig.get_path('purelib'))")
+src_root="${1}${site_packages}"
+target_dir="${src_root}/amethyst-mod-manager"
+
+mv "${src_root}" "${src_root}-temp"
+mkdir -p "${src_root}"
+mv "${src_root}-temp" "${target_dir}"
+
+echo "amethyst-mod-manager" >"${src_root}/amethyst-mod-manager.pth"
+
+# Amend launch scripts
+echo '#!/bin/sh' >"${1}/usr/bin/amethyst-mod-manager"
+echo 'exec /usr/bin/python3 -m '"amethyst-mod-manager"'.run_qt "$@"' >>"${1}/usr/bin/amethyst-mod-manager"
+
+echo '#!/bin/sh' >"${1}/usr/bin/amethyst-mod-manager-cli"
+echo 'exec /usr/bin/python3 -m '"amethyst-mod-manager"'.cli "$@"' >>"${1}/usr/bin/amethyst-mod-manager-cli"

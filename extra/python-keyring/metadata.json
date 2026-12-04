@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/jaraco/keyring",
+  "category": "extra",
+  "description": "Store and access your passwords safely",
+  "info": "",
+  "license": "MIT",
+  "tags": []
+}

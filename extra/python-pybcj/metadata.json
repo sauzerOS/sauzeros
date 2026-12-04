@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/miurahr/${pkgname#python-}",
+  "category": "extra",
+  "description": "BCJ (Branch-Call-Jump) filter for python",
+  "info": "",
+  "license": "LGPL-2.1-only",
+  "tags": []
+}

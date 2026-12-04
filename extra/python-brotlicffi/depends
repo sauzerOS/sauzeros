@@ -1,0 +1,9 @@
+brotli
+glibc
+python
+python-cffi
+git make
+python-build make
+python-installer make
+python-setuptools make
+python-wheel make

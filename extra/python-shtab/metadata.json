@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/iterative/shtab",
+  "category": "extra",
+  "description": "Automagic shell tab completion for Python CLI applications",
+  "info": "",
+  "license": "Apache-2.0",
+  "tags": []
+}

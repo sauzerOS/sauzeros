@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/ilanschnell/${pkgname##*-}",
+  "category": "extra",
+  "description": "Binary diff and patch using the BSDIFF4-format",
+  "info": "",
+  "license": "BSD-3-Clause, BSD-Protection",
+  "tags": []
+}

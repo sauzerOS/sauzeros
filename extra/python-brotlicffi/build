@@ -1,0 +1,4 @@
+#!/bin/bash -e
+
+USE_SHARED_BROTLI=1 python -m build --wheel --no-isolation
+python -m installer --destdir="${1}" dist/*.whl

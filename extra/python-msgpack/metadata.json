@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/msgpack/msgpack-python",
+  "category": "extra",
+  "description": "MessagePack serializer implementation for Python",
+  "info": "",
+  "license": "Apache-2.0",
+  "tags": []
+}

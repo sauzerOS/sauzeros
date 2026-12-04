@@ -1,0 +1,8 @@
+{
+  "url": "https://codeberg.org/miurahr/${pkgname#python-}",
+  "category": "extra",
+  "description": "PPM compression/decompression library",
+  "info": "",
+  "license": "LGPL",
+  "tags": []
+}

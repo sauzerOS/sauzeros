@@ -1,0 +1,11 @@
+python
+python-jaraco.classes
+python-jaraco.context
+python-jaraco.functools
+python-secretstorage
+git make
+python-build make
+python-installer make
+python-setuptools-scm make
+python-shtab make
+python-wheel make

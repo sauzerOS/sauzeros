@@ -1,0 +1,8 @@
+{
+  "url": "https://loot.github.io",
+  "category": "extra",
+  "description": "An experimental Python wrapper around libloot",
+  "info": "",
+  "license": "GPL-3.0-only",
+  "tags": []
+}

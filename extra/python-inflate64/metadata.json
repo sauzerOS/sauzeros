@@ -1,0 +1,8 @@
+{
+  "url": "https://codeberg.org/miurahr/${pkgname#python-}",
+  "category": "extra",
+  "description": "decompression of deflate64, enhanced deflate and compression algorithm",
+  "info": "",
+  "license": "LGPL",
+  "tags": []
+}
