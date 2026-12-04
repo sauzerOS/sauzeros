@@ -1,24 +1,29 @@
 #!/bin/bash -e
 
+# disable insecure update - https://bugs.archlinux.org/task/38083
+patch -Np0 -i disable_upgrade.patch
 # add missing 'include <cups/ppd.h>' at various places
 patch -Np1 -i 0022-Add-include-cups-ppd.h-in-various-places-as-CUPS-2.2.patch
 # fix some handling unicode file names FS#58412
 patch -Np1 -i 0023-Fix-handling-of-unicode-filenames-in-sixext.py.patch
-# Workaround patch for missing Python3 transition of the old
-# (pre-USB-storage) photo memory card support (pcardext) - Debian patch
-patch -Np1 -i python3.diff
 # fix model support / Debian patch / FS#74942
 patch -Np1 -i 0003-models.dat-Re-add-drivers-missing-from-3.19.1.patch
-# https://bugs.launchpad.net/hplip/+bug/1879445
-# broken scanning - https://bugs.archlinux.org/task/66704
-patch -Np1 -i hplip-configure-python.patch
+# allow non-jpeg scanning on all-in-one devices - FS#78135
+patch -Np1 -i 0018-Allow-non-JPEG-scanning-on-the-HP-DeskJet-3520-All-i.patch
 # fix hp-uiscan.desktop file
 patch -Np1 -i 0024-fix-hp-scanui-desktop-file.patch
-# gcc14 fix
-patch -Np1 -i hplip-hpaio-gcc14.patch
-patch -Np1 -i hplip-pserror-gcc14.patch
-# gcc15 fix
-patch -Np1 -i hplip-gcc15-stdc23.patch
+
+# make gzip creation reproducible by removing the timestamp
+patch -Np1 -i reproducible-gzip.patch
+
+# Python 3.14 removed urlopener
+# https://bugs.launchpad.net/hplip/+bug/2115046
+patch -Np1 -i hplip-no-urlopener.patch
+# fix hp-scan crash when --size is omitted
+patch -Np1 -i fix-hp-scan-size-crash.patch
+# fix ipp-usb qirks installation #11
+patch -Np1 -i hplip-ipp-usb-quirks-install.patch
+
 
 export AUTOMAKE='automake --foreign'
 autoreconf --force --install
