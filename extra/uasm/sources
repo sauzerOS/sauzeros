@@ -1,3 +1,3 @@
-git+https://github.com/Terraspace/UASM#v2.57r
+git+https://github.com/Terraspace/UASM#v2.60r
 files/add-missing-header.patch
 files/add-modern-ish-defines.patch
