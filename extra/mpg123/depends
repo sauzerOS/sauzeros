@@ -3,6 +3,7 @@ libpulse suggest "PulseAudio support"
 sdl2-compat suggest "SDL audio support"
 libpulse make
 sdl2-compat make
+lib32-alsa-lib make
 lib32-libpulse make
 lib32-sdl2-compat make
 aarch64-gcc cross make
