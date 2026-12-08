@@ -24,9 +24,9 @@ cmake_options=(
   -D WITH_PULSE=ON
   -D WITH_SWSCALE=ON
   -D WITH_SYSTEMD=ON
-  -D WITH_VAAPI=ON
   -D WITH_WAYLAND=ON
   -D WITH_X11=ON
+  -D WITH_FFMPEG_HWACCEL=ON
   -W no-author
 )
 
