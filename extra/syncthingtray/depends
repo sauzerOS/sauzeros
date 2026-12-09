@@ -12,3 +12,4 @@ extra-cmake-modules make
 libplasma make
 kio make
 plasma-workspace make
+vulkan-headers make
