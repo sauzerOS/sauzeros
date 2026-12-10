@@ -6,5 +6,5 @@ nspr
 nss
 hicolor-icon-theme
 libpulse suggest "PulseAudio support"
-libappindicator "Systray indicator support"
-xdg-utils "Open URLs and files"
+libappindicator suggest "Systray indicator support"
+xdg-utils suggest "Open URLs and files"

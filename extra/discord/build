@@ -1,6 +1,10 @@
 #!/bin/bash -e
 
-install -Dm755 $3 "$1"/usr/bin/$3
+# The launcher expects launcher.conf next to its resolved executable path
+install -Dm755 $3 "$1"/usr/share/$3/$3
+install -Dm644 launcher.conf "$1"/usr/share/$3/launcher.conf
+install -d "$1"/usr/bin
+ln -s /usr/share/$3/$3 "$1"/usr/bin/$3
 install -Dm755 updater_bootstrap "$1"/usr/share/$3/updater_bootstrap
 install -Dm644 $3.desktop "$1"/usr/share/applications/$3.desktop
 install -Dm644 $3.png "$1"/usr/share/icons/hicolor/256x256/apps/$3.png
