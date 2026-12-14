@@ -1,0 +1,9 @@
+#!/bin/sh
+
+user=$HOKUTO_REAL_USER
+install -Dm644 /usr/share/eduke32/duke3d.grp /home/$user/.config/eduke32/duke3d.grp
+install -Dm644 /usr/share/eduke32/settings.cfg /home/$user/.config/eduke32/settings.cfg
+rm -rf /usr/share/eduke32
+ln -s /usr/share/sounds/sf2/default.sf2 /home/$user/.config/eduke32/soundfont.sf2
+chown -R $user:$user /home/$user/.config/eduke32/
+

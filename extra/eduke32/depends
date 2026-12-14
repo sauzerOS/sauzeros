@@ -1,0 +1,9 @@
+alsa-lib
+flac
+libvorbis
+libvpx
+sdl2-compat
+fluidsynth runtime
+7zip make
+mesa make
+glu make

@@ -1,0 +1,14 @@
+#!/bin/bash -e
+
+make PACKAGE_REPOSITORY=1 #PRETTY_OUTPUT=0
+
+# install binaries, buildlicense, icon and desktop files
+install -d "${1}"/usr/bin
+install -m755 eduke32 mapster32 "${1}"/usr/bin
+install -Dm644 package/common/buildlic.txt "${1}"/usr/share/licenses/eduke32/buildlic.txt
+install -Dm644 eduke32.png "${1}"/usr/share/pixmaps/eduke32.png
+install -Dm644 eduke32.desktop "${1}"/usr/share/applications/eduke32.desktop
+
+7z x -peduke32 eduke32.7z
+install -Dm644 duke3d.grp "${1}"/usr/share/eduke32/duke3d.grp
+install -Dm644 settings.cfg "${1}"/usr/share/eduke32/settings.cfg
