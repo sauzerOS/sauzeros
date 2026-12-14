@@ -1,8 +1,11 @@
 {
-  "url": "https://github.com/animetosho/Nyuu/releases/download/v0.4.2/nyuu-v0.4.2-linux-amd64.tar.xz",
+  "url": "https://github.com/animetosho/Nyuu/",
   "category": "extra",
-  "description": "nyuu",
+  "description": "Nyuu is a command-line binary usenet poster",
   "info": "",
   "license": "",
-  "tags": []
+  "tags": [
+    "cli",
+    "usenet"
+  ]
 }

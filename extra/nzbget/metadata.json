@@ -4,5 +4,8 @@
   "description": "Efficient usenet downloader",
   "info": "",
   "license": "GPL-2.0-or-later",
-  "tags": []
+  "tags": [
+    "cli",
+    "usenet"
+  ]
 }
