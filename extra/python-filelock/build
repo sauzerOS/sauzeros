@@ -3,5 +3,10 @@
 # Use CROSS_PREFIX if set (defaults to /usr in hokuto)
 PREFIX="${CROSS_PREFIX:-/usr}"
 
-python -m build --wheel --no-isolation --skip-dependency-check
+sed -i \
+  -e 's|^build-backend = "python_sbom_backend:hatchling"$|build-backend = "hatchling.build"|' \
+  -e '/^[[:space:]]*"python-sbom-backend[^"]*",\?$/d' \
+  pyproject.toml
+
+python -m build --wheel --no-isolation
 python -m installer --destdir="$1" --prefix="$PREFIX" dist/*.whl
