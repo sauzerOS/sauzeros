@@ -1,6 +1,5 @@
 7zip
 dbus-python
-par2cmdline-turbo
 python-apprise
 python-babelfish
 python-chardet
@@ -15,11 +14,13 @@ python-feedparser<=6.0.14
 python-feedparser-sgmllib
 python-guessit
 python-hachoir
+python-h11
 python-jaraco.classes
 python-jaraco.collections
 python-jaraco.context
 python-jaraco.functools
 python-jaraco.text
+python-itsdangerous
 python-legacy-cgi
 python-markdown
 python-more-itertools
@@ -30,9 +31,10 @@ python-pysocks
 python-pyyaml
 python-rarfile
 python-rebulk
-python-sabctools<=9.6.3
+python-sabctools==10.5.0
 python-sgmllib3k
 python-six
+python-starlette
 python-tempora
 python-uvicorn
 python-zc.lockfile
