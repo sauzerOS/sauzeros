@@ -1,0 +1,8 @@
+{
+  "url": "https://www.uvicorn.org/",
+  "category": "extra",
+  "description": "The lightning-fast ASGI server.",
+  "info": "",
+  "license": "BSD",
+  "tags": []
+}

@@ -1,0 +1,4 @@
+#!/bin/bash -e
+
+python -m build --wheel --no-isolation
+python -m installer --compile-bytecode=2 --destdir="${1}" dist/*.whl
