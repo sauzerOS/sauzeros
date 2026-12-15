@@ -1,0 +1,11 @@
+#!/bin/bash -e
+
+# pytest 9 validates native TOML types for pytest-timeout settings.
+sed -i 's/timeout = "20"/timeout = 20.0/' pyproject.toml
+# 3 seconds is too short for nested pytest subprocesses on riscv64 builders.
+sed -i 's/timeout=3)/timeout=30)/g' tests/test_pytest_plugin.py
+
+# Build phase
+export SETUPTOOLS_SCM_PRETEND_VERSION=4.16.0
+python -m build --wheel --no-isolation
+python -m installer --destdir="${1}" dist/*.whl

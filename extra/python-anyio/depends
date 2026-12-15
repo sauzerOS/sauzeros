@@ -1,0 +1,11 @@
+python
+python-idna
+python-typing-extensions
+git make
+python-build make
+python-installer make
+python-setuptools make
+python-setuptools-scm make
+python-trio make
+#python-uvloop make
+python-wheel make

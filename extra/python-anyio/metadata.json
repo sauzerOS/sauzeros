@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/agronholm/anyio",
+  "category": "extra",
+  "description": "High level compatibility layer for multiple asynchronous event loop implementations",
+  "info": "",
+  "license": "MIT",
+  "tags": []
+}
