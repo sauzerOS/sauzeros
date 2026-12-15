@@ -23,6 +23,7 @@ python-jaraco.text
 python-legacy-cgi
 python-markdown
 python-more-itertools
+python-multipart
 python-portend
 python-puremagic
 python-pysocks
