@@ -33,5 +33,6 @@ python-sabctools<=9.6.3
 python-sgmllib3k
 python-six
 python-tempora
+python-uvicorn
 python-zc.lockfile
 unrar
