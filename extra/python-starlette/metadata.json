@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/encode/starlette",
+  "category": "extra",
+  "description": "The little ASGI framework that shines",
+  "info": "",
+  "license": "BSD-3-Clause",
+  "tags": []
+}
