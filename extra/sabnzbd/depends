@@ -9,7 +9,7 @@ python-cherrypy
 python-coherent.licensed
 python-configobj
 python-cryptography
-python-dateutil
+python-python-dateutil
 python-feedparser<=6.0.14
 python-feedparser-sgmllib
 python-guessit
