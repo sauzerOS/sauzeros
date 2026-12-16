@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/mtkennerly/dunamai",
+  "category": "extra",
+  "description": "A library for producing dynamic version strings, derived from VCS tags",
+  "info": "",
+  "license": "MIT",
+  "tags": []
+}
