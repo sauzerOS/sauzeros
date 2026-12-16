@@ -1,0 +1,7 @@
+python
+python-dunamai
+python-hatchling
+python-jinja2
+python-tomlkit
+python-build make
+python-installer make

@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/ninoseki/uv-dynamic-versioning",
+  "category": "extra",
+  "description": "Dynamic versioning based on VCS tags for uv/hatch projects",
+  "info": "",
+  "license": "MIT",
+  "tags": []
+}
