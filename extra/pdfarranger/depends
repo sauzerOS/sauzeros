@@ -5,7 +5,7 @@ pango
 poppler
 python
 python-pycairo
-python-dateutil
+python-python-dateutil
 python-pygobject
 python-packaging
 python-pikepdf
