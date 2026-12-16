@@ -1,5 +1,8 @@
 python
 python-click
+python-h11
+python-typing-extensions
 python-build make
 python-installer make
+python-uv-dynamic-versioning make
 python-wheel make
