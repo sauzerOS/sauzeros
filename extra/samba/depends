@@ -9,7 +9,7 @@ python
 smbclient runtime
 talloc
 acl make
-python-dateutil make
+python-python-dateutil make
 dbus make
 docbook-xsl make
 gnutls make
