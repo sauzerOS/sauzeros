@@ -1,6 +1,6 @@
 python
 python-babelfish
-python-dateutil
+python-python-dateutil
 python-rebulk
 python-build make
 python-hatchling make
