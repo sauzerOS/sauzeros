@@ -24,7 +24,7 @@ python-itsdangerous
 python-legacy-cgi
 python-markdown
 python-more-itertools
-python-multipart
+python-python-multipart
 python-portend
 python-puremagic
 python-pysocks
