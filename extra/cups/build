@@ -1,5 +1,8 @@
 #!/bin/bash -e
 
+# fix broken printing in 2.4.21 (https://github.com/OpenPrinting/cups/issues/1857)
+patch -Np1 -i 2f75b79e6ec9686f6fb75f3c80e3a36810bd7c91.patch
+
 PREFIX="${CROSS_PREFIX:-/usr}"
 SYSCONF_DIR="${PREFIX}/etc"
 LOCALSTATE_DIR="${PREFIX}/var"
