@@ -2,3 +2,4 @@ python
 python-build make
 python-installer make
 python-flit-core make
+python-uv-dynamic-versioning make
