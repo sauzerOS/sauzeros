@@ -19,6 +19,10 @@ fi
 make
 make DESTDIR="$1" install
 
+if [[ "${CROSS_PREFIX}" == "/usr/aarch64-linux-gnu" ]]; then
+rm -rf $1/usr/share/man/
+fi
+
 if [ "$MULTILIB" = "1" ]; then
 #32bit split package
 make distclean
