@@ -26,5 +26,5 @@ aarch64-gnutls cross make
 aarch64-pam cross make
 aarch64-systemd cross make
 aarch64-zlib-ng cross make
-aarch64-avahi cross
+aarch64-avahi cross optional
 aarch64-libusb cross make
