@@ -42,6 +42,7 @@ xvidcore nocross
 xz
 zlib-ng
 clang make nocross
+git make
 mesa make
 nasm make nocross
 vulkan-headers make nocross

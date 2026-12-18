@@ -1,5 +1,8 @@
 #!/bin/bash -e
 
+git apply vulkan-headers.patch
+
+
 # Optimization logic for CPUFLAGS
 OPT_FLAGS=""
 case "$CPUFLAGS" in
