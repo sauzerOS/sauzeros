@@ -1,0 +1,48 @@
+###########################################################################
+# SonicDE for Arch Linux
+###########################################################################
+- name: sonicde_arch
+  type: repository
+  desc: SonicDE for Arch Linux
+  statsgroup: Arch+derivs
+  family: arch
+  ruleset: arch
+  color: '0088cc'
+  minpackages: 1
+  sources:
+    - name: sonicde
+      fetcher:
+        class: TarFetcher
+        url: 'https://sonicde-arch.github.io/x86_64/sonicde.db.tar.zst'
+      parser:
+        class: ArchDBParser
+      subrepo: sonicde
+  repolinks:
+    - desc: SonicDE for Arch Linux
+      url: https://sonicde-arch.github.io/
+    - desc: SonicDE
+      url: https://sonicde.org/
+  groups: [ all, arch_extra ]
+
+- name: sonicde_arch_stable_testing
+  type: repository
+  desc: SonicDE for Arch Linux (stable-testing)
+  statsgroup: Arch+derivs
+  family: arch
+  ruleset: arch
+  color: '0088cc'
+  minpackages: 1
+  sources:
+    - name: sonicde-stable-testing
+      fetcher:
+        class: TarFetcher
+        url: 'https://github.com/sonicde-arch/stable-testing/releases/download/x86_64/sonicde-stable-testing.db.tar.zst'
+      parser:
+        class: ArchDBParser
+      subrepo: sonicde-stable-testing
+  repolinks:
+    - desc: SonicDE for Arch Linux
+      url: https://sonicde-arch.github.io/
+    - desc: Stable-testing repository
+      url: https://github.com/sonicde-arch/stable-testing
+  groups: [ all, arch_extra ]

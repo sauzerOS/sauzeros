@@ -5,6 +5,7 @@ files/repology-update.timer
 files/repology-webapp.service
 files/sauzeros.py repology/parsers/parsers/
 files/update-repology
+files/sonicde-arch.yaml repos.d/
 files/sauzeros.yaml repos.d/kiss/
 files/sauzeros-cosmic.yaml repos.d/kiss/
 files/sauzeros-kde.yaml repos.d/kiss/
