@@ -3,4 +3,5 @@ python-anyio
 python-build make
 python-installer make
 python-hatchling make
+python-uv-dynamic-versioning make
 python-wheel make
