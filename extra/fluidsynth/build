@@ -2,11 +2,17 @@
 
 PREFIX="${CROSS_PREFIX:-/usr}"
 
+LDFLAGS_EXTRA=""
+if [ "${HOKUTO_CROSS:-0}" = "1" ]; then
+    LDFLAGS_EXTRA="-Wl,-rpath-link,/usr/aarch64-linux-gnu/usr/lib/pulseaudio"
+fi
+
 # GNUInstallDirs would pick lib64, which the sysroot's pkg-config does not
 # search.
 cmake -B build -D CMAKE_BUILD_TYPE=None             \
     -D CMAKE_INSTALL_PREFIX="$PREFIX"               \
     -D CMAKE_INSTALL_LIBDIR=lib                     \
+    -D CMAKE_EXE_LINKER_FLAGS="$LDFLAGS_EXTRA"      \
     -D FLUID_DAEMON_ENV_FILE=/etc/conf.d/fluidsynth \
     -D LIB_SUFFIX=""                                \
     -D enable-ladspa=ON                             \
