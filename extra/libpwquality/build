@@ -3,6 +3,8 @@
 ./configure --prefix=/usr                      \
             --disable-static                   \
             --with-securedir=/usr/lib/security \
-            --with-python-binary=python3
+            --with-python-binary=python3       \
+            --disable-cracklib-check
+
 make
 make DESTDIR=$1 install
