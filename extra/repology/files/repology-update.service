@@ -9,7 +9,7 @@ User=dbz
 # Change to the directory where your updater lives
 WorkingDirectory=/opt/repology/updater/
 # Path to your shell script or the direct command
-ExecStart=/bin/sh -c "./repology-update.py -ifpdo"
+ExecStart=/bin/sh -c "./repology-update.py -fpdo"
 
 [Install]
 WantedBy=multi-user.target
