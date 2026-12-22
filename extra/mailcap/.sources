@@ -1,1 +1,1 @@
-https://releases.pagure.org/mailcap/mailcap-${version}.tar.xz
+https://github.com/InfrastructureServices/mailcap/archive/refs/tags/r${version-}.tar.gz
