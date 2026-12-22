@@ -31,7 +31,7 @@ python-pysocks
 python-pyyaml
 python-rarfile
 python-rebulk
-python-sabctools==10.5.0
+python-sabctools<=10.5.0
 python-sgmllib3k
 python-six
 python-starlette
