@@ -76,6 +76,7 @@ make -j1 -C bpftool all doc
 make -W runqslower
 make -W runqslower_install install prefix=/usr DESTDIR="$pkgdir"
 # fix bpftool hard written path
+mkdir -p "$pkgdir"/usr/bin/
 mv "$pkgdir"/usr/sbin/bpftool "$pkgdir"/usr/bin/bpftool
 rmdir "$pkgdir"/usr/sbin
 # install man pages
