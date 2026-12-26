@@ -12,5 +12,5 @@ export CXXFLAGS="$CXXFLAGS -ffat-lto-objects"
 export ZSTD_SYS_USE_PKG_CONFIG=1
 
 cargo fetch --locked --target host-tuple
-cargo build --frozen --release --package mold-cli
+cargo build --frozen --release --package mold
 DESTDIR="$1" PREFIX=/usr ./install-mold.sh
