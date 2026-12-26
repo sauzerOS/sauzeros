@@ -1,10 +1,10 @@
 desktop-file-utils
 hicolor-icon-theme
-gtksourceview
+gtksourceview<5.0
 gspell suggest spell checking plugin
 libxfce4ui suggest shortcuts editor plugin
 gspell make
 libxfce4ui make
 meson make
 polkit make
-xfce4-dev-tools make 
+xfce4-dev-tools make
