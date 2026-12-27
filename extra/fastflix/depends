@@ -1,0 +1,6 @@
+zlib-ng
+ffmpeg
+git make
+imagemagick make
+python<3.15 make
+uv make

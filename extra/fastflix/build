@@ -1,0 +1,11 @@
+#!/bin/bash -e
+
+uv sync
+uv run pyinstaller FastFlix_Nix_OneFile.spec
+# convert icon.ico to png for desktop file
+magick fastflix/data/icon.ico[0] FastFlix.png
+
+install -Dm 755 -t "${1}/usr/bin" dist/FastFlix
+install -Dm 644 -t "${1}/usr/share/icons/hicolor/256x256/apps" FastFlix.png
+install -Dm 644 -t "${1}/usr/share/applications" "FastFlix.desktop"
+install -Dm 644 -t "${1}/usr/share/doc/fastflix" README.md
