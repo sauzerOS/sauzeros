@@ -6,15 +6,25 @@ cd mandoc-$2
 sed 's,"more -s","less",g' main.c > _
 mv -f _ main.c
 
-# Use CC rather than broken default.
-sed "s/CC=.*/CC=$CC/" configure > _
-mv -f _ configure
+PREFIX="${CROSS_PREFIX:-/usr}"
+
+# Set cross-compiler tools when HOKUTO_CROSS is enabled.
+if [ "${HOKUTO_CROSS:-0}" = "1" ]; then
+    HOST_TRIPLET="${HOKUTO_ARCH}-linux-gnu"
+    [ "$HOKUTO_ARCH" = "x86_64" ] && HOST_TRIPLET="x86_64-linux-gnu"
+    [ "$HOKUTO_ARCH" = "aarch64" ] && HOST_TRIPLET="aarch64-linux-gnu"
+
+    export CC="${HOST_TRIPLET}-gcc"
+    export AR="${HOST_TRIPLET}-ar"
+fi
 
 cat > configure.local <<EOF
-PREFIX=/usr
-MANDIR=/usr/share/man
-LIBDIR=/usr/lib
-SBINDIR=/usr/bin
+PREFIX="$PREFIX"
+MANDIR="$PREFIX/share/man"
+LIBDIR="$PREFIX/lib"
+SBINDIR="$PREFIX/bin"
+CC="$CC"
+AR="$AR"
 CFLAGS="$CFLAGS -fcommon"
 LN="ln -sf"
 EOF
