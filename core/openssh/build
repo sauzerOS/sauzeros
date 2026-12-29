@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-cd $3-$2
+cd $3-*
 # remove variable (but useless) first line in config (related to upstream VCS)
 sed '/^#.*\$.*\$$/d' -i ssh{,d}_config
 
