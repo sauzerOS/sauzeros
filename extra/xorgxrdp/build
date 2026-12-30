@@ -2,7 +2,7 @@
 
 patch -Np1 -i 406.patch
 # XLibre does not export xf86NumDrivers (libxorgxrdp.so would not load).
-patch -Np1 -i xorgxrdp-xlibre.patch
+#patch -Np1 -i xorgxrdp-xlibre.patch
 
 # Glamor renders the session on the GPU's render node (DRMDevice
 # /dev/dri/renderD128 in xorg.conf), but only for the drivers DRMAllowList
