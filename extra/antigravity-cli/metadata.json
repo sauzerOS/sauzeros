@@ -1,0 +1,11 @@
+{
+  "url": "https://antigravity.google/product/antigravity-cli",
+  "category": "extra",
+  "description": "Google's agentic development platform (CLI companion)",
+  "info": "",
+  "license": "",
+  "tags": [
+    "cli",
+    "utility"
+  ]
+}

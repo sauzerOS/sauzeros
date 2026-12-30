@@ -1,0 +1,3 @@
+#!/bin/bash -e
+
+install -Dm755 "antigravity" "${1}/usr/bin/agy"
