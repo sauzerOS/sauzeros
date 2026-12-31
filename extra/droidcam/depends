@@ -4,3 +4,4 @@ gtk+3
 libappindicator
 libusbmuxd
 speex
+linux-headers make
