@@ -56,10 +56,10 @@ sed -i \
 #  's|^OPENXR_CMAKE_ARGS = .*|& -DBUILD_WITH_SYSTEM_JSONCPP=OFF|' \
 #  Makefile.in
 
-[ ! -d contrib ] && mkdir -p contrib
-mv ../wine-gecko-2.47.4-x86{,_64}.tar.xz contrib/
-mv ../wine-mono-11.3.0-x86.tar.xz contrib/
-mv ../xalia-0.5.0-net48-mono.zip contrib/
+#[ ! -d contrib ] && mkdir -p contrib
+#mv ../wine-gecko-2.47.4-x86{,_64}.tar.xz contrib/
+#mv ../wine-mono-11.3.0-x86.tar.xz contrib/
+#mv ../xalia-0.5.0-net48-mono.zip contrib/
 
 for rustlib in gst-plugins-rs; do
 pushd $rustlib
