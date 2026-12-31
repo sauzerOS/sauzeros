@@ -1,11 +1,32 @@
 #!/bin/sh -e
 
-cargo fetch --locked --target "$(rustc --print host-tuple)"
+PREFIX="${CROSS_PREFIX:-/usr}"
 
+TARGET_ARCH="$HOKUTO_ARCH"
+[ "$TARGET_ARCH" = "arm64" ] && TARGET_ARCH="aarch64"
+[ "$TARGET_ARCH" = "amd64" ] && TARGET_ARCH="x86_64"
+
+# Determine target triplet for cross-compilation
+TARGET_TRIPLET=""
+if [ "${HOKUTO_CROSS:-0}" = "1" ]; then
+    TARGET_TRIPLET="${TARGET_ARCH}-unknown-linux-gnu"
+export JEMALLOC_OVERRIDE=/usr/aarch64-linux-gnu/lib/libjemalloc.so
+
+else
+    TARGET_TRIPLET="$(rustc -vV | sed -n 's/host: //p')"
 export JEMALLOC_OVERRIDE=/usr/lib/libjemalloc.so
+
+fi
+
 export CARGO_FEATURE_UNPREFIXED_MALLOC_ON_SUPPORTED_PLATFORMS=1
-cargo build --release --locked --offline
-install -Dm755 target/release/fd "${1}"/usr/bin/fd
+cargo fetch --locked --target "$TARGET_TRIPLET"
+cargo build --release --locked --offline --target "$TARGET_TRIPLET"
+
+# fix cross build
+mkdir -p target/release
+cp "target/$TARGET_TRIPLET/release/fd" target/release/fd
+
+install -Dm755 "target/release/fd" "${1}/usr/bin/fd"
 
 make completions
 install -Dm644 autocomplete/fd.bash "${1}"/usr/share/bash-completion/completions/fd
