@@ -1,0 +1,6 @@
+ncurses
+systemd-libs
+git make
+cmake make
+libdrm make
+systemd make

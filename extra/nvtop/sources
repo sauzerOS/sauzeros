@@ -1,0 +1,2 @@
+git+https://github.com/Syllo/nvtop.git#tag=4.1.0
+files/nvtop-fix-tests.patch

@@ -1,0 +1,39 @@
+diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
+index e20bfc2..2a39010 100644
+--- a/tests/CMakeLists.txt
++++ b/tests/CMakeLists.txt
+@@ -266,8 +266,6 @@ if(BUILD_TESTING AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
+   endif()
+   set_property(TARGET replayTests PROPERTY C_STANDARD 11)
+   target_link_libraries(replayTests PRIVATE ncurses m ${CMAKE_DL_LIBS})
+-  # Records the label of the shortcut bar that the replay sets
+-  target_link_options(replayTests PRIVATE "-Wl,--wrap=interface_set_shortcut_bar_label")
+   add_sanitizers(replayTests)
+   foreach(test_case match_order missing_and_extra match_position wait_first_update busy_pipe file_updates pace pace_gap pace_live
+                     local_options join join_without_pci join_other_machine label faster_stream)
+diff --git a/tests/replayTests.c b/tests/replayTests.c
+index d9357c4..b69de26 100644
+--- a/tests/replayTests.c
++++ b/tests/replayTests.c
+@@ -4,7 +4,11 @@
+ #define main nvtop_main
+ #include "../src/nvtop.c"
+ #include "../src/nvtop_monitor.c"
++// Keep the replay hook in the source so LTO cannot bypass a linker wrapper.
++static void replay_test_set_shortcut_bar_label(const char *label);
++#define interface_set_shortcut_bar_label replay_test_set_shortcut_bar_label
+ #include "../src/nvtop_replay.c"
++#undef interface_set_shortcut_bar_label
+ #undef main
+ 
+ #include "nvtop/interface_internal_common.h"
+@@ -21,8 +25,7 @@
+ // The label of the shortcut bar last set, and how many times it was
+ static char shortcut_bar_label[512];
+ static unsigned shortcut_bar_label_sets;
+-void __wrap_interface_set_shortcut_bar_label(const char *label);
+-void __wrap_interface_set_shortcut_bar_label(const char *label) {
++static void replay_test_set_shortcut_bar_label(const char *label) {
+   snprintf(shortcut_bar_label, sizeof(shortcut_bar_label), "%s", label);
+   shortcut_bar_label_sets++;
+ }

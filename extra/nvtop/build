@@ -1,0 +1,12 @@
+#!/bin/bash -e
+
+patch -Np1 -i nvtop-fix-tests.patch
+
+cmake -B build \
+  -D CMAKE_INSTALL_PREFIX=/usr \
+  -D NVIDIA_SUPPORT=ON \
+  -D AMDGPU_SUPPORT=ON \
+  -D BUILD_TESTING=OFF
+
+cmake --build build
+DESTDIR="${1}/" cmake --install build
