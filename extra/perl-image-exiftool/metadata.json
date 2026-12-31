@@ -1,0 +1,8 @@
+{
+  "url": "https://exiftool.org/",
+  "category": "extra",
+  "description": "Read and write EXIF information",
+  "info": "",
+  "license": "Artistic-1.0-Perl OR GPL-3.0-or-later",
+  "tags": []
+}
