@@ -1,8 +1,54 @@
 #!/bin/bash -e
 
 cd XML-Parser-$2
+DESTDIR="$1"
+INSTALLDIRS=site
 
-perl Makefile.PL
+# Makefile.PL looks for expat itself: point it at the target's.
+if [ "${HOKUTO_CROSS:-0}" = "1" ] && [ "${HOKUTO_CROSS_SIMPLE:-0}" != "1" ]; then
+    export EXPATINCPATH="/usr/$HOKUTO_ARCH-linux-gnu/include"
+    export EXPATLIBPATH="/usr/$HOKUTO_ARCH-linux-gnu/lib"
+    # Its probe links and runs a test program with everything the target perl
+    # was linked with, and fails for reasons unrelated to expat. The depends
+    # file provides expat, so skip it; the real build still needs it.
+    sed -i 's/^\( *\)check_lib($/\11 || check_lib(/' Makefile.PL
+    grep -q '1 || check_lib(' Makefile.PL || { echo "expat probe not found in Makefile.PL" >&2; exit 1; }
+fi
 
+# --- ExtUtils::MakeMaker, native or cross: the same in every perl module ---
+PERL=perl
+PREFIX=/usr
+ARGS=(INSTALLDIRS="$INSTALLDIRS")
+if [ "${HOKUTO_CROSS:-0}" = "1" ] && [ "${HOKUTO_CROSS_SIMPLE:-0}" != "1" ]; then
+    # Run the target's perl (through QEMU), so that its Config, headers and
+    # ABI are the ones built against.
+    SYSROOT="/usr/$HOKUTO_ARCH-linux-gnu"
+    PERL="$SYSROOT/bin/perl"
+    PREFIX="${CROSS_PREFIX:-/usr}"
+    [ -x "$PERL" ] || { echo "$PERL is missing: install $HOKUTO_ARCH-perl" >&2; exit 1; }
+    VERSION=$("$PERL" -MConfig -e 'print $Config{version}')
+    LIB="$PREFIX/lib/perl5/$VERSION/${INSTALLDIRS}_perl"
+    D=${INSTALLDIRS^^}
+    # That perl would install into the sysroot and may name the host compiler.
+    ARGS+=(
+        CC="$CC" LD="$CC" AR="$AR" RANLIB="$RANLIB" OPTIMIZE="$CFLAGS"
+        "INSTALL${D}LIB=$LIB" "INSTALL${D}ARCH=$LIB"
+        "INSTALL${D}BIN=$PREFIX/bin" "INSTALL${D}SCRIPT=$PREFIX/bin"
+        "INSTALL${D}MAN1DIR=$PREFIX/share/man/man1"
+        "INSTALL${D}MAN3DIR=$PREFIX/share/man/man3"
+    )
+fi
+
+"$PERL" Makefile.PL "${ARGS[@]}"
 make
-make DESTDIR="$1" install
+# pure_install leaves out perllocal.pod, which every module would own.
+make DESTDIR="$DESTDIR" pure_install
+
+# Scripts must name the perl of the system they end up on.
+if [ -n "${SYSROOT:-}" ]; then
+    for script in "$DESTDIR$PREFIX"/bin/*; do
+        [ -f "$script" ] || continue
+        sed -i "1s|^#!$SYSROOT/bin/perl|#!$PREFIX/bin/perl|" "$script"
+    done
+fi
+

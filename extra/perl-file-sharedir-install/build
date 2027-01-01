@@ -1,7 +1,0 @@
-#!/bin/bash -e
-
-cd File-ShareDir-Install-$2
-
-perl Makefile.PL
-make
-make DESTDIR=$1 install

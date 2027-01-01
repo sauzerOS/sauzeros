@@ -1,0 +1,42 @@
+#!/bin/bash -e
+
+cd Class-Inspector-$2
+DESTDIR="$1"
+INSTALLDIRS=site
+
+# --- ExtUtils::MakeMaker, native or cross: the same in every perl module ---
+PERL=perl
+PREFIX=/usr
+ARGS=(INSTALLDIRS="$INSTALLDIRS")
+if [ "${HOKUTO_CROSS:-0}" = "1" ] && [ "${HOKUTO_CROSS_SIMPLE:-0}" != "1" ]; then
+    # Run the target's perl (through QEMU), so that its Config, headers and
+    # ABI are the ones built against.
+    SYSROOT="/usr/$HOKUTO_ARCH-linux-gnu"
+    PERL="$SYSROOT/bin/perl"
+    PREFIX="${CROSS_PREFIX:-/usr}"
+    [ -x "$PERL" ] || { echo "$PERL is missing: install $HOKUTO_ARCH-perl" >&2; exit 1; }
+    VERSION=$("$PERL" -MConfig -e 'print $Config{version}')
+    LIB="$PREFIX/lib/perl5/$VERSION/${INSTALLDIRS}_perl"
+    D=${INSTALLDIRS^^}
+    # That perl would install into the sysroot and may name the host compiler.
+    ARGS+=(
+        CC="$CC" LD="$CC" AR="$AR" RANLIB="$RANLIB" OPTIMIZE="$CFLAGS"
+        "INSTALL${D}LIB=$LIB" "INSTALL${D}ARCH=$LIB"
+        "INSTALL${D}BIN=$PREFIX/bin" "INSTALL${D}SCRIPT=$PREFIX/bin"
+        "INSTALL${D}MAN1DIR=$PREFIX/share/man/man1"
+        "INSTALL${D}MAN3DIR=$PREFIX/share/man/man3"
+    )
+fi
+
+"$PERL" Makefile.PL "${ARGS[@]}"
+make
+# pure_install leaves out perllocal.pod, which every module would own.
+make DESTDIR="$DESTDIR" pure_install
+
+# Scripts must name the perl of the system they end up on.
+if [ -n "${SYSROOT:-}" ]; then
+    for script in "$DESTDIR$PREFIX"/bin/*; do
+        [ -f "$script" ] || continue
+        sed -i "1s|^#!$SYSROOT/bin/perl|#!$PREFIX/bin/perl|" "$script"
+    done
+fi
