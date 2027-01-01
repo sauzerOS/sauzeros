@@ -1,1 +1,1 @@
-https://downloads.sourceforge.net/smartmontools/smartmontools-${version}.tar.gz
+https://github.com/smartmontools/smartmontools/releases/download/v${version}/smartmontools-${version}.tar.gz
