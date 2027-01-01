@@ -1,1 +1,2 @@
-https://gitlab.xfce.org/xfce/libxfce4windowing/-/archive/libxfce4windowing-4.20.7/libxfce4windowing-libxfce4windowing-4.20.7.tar.bz2
+git+https://gitlab.xfce.org/xfce/libxfce4windowing.git#tag=libxfce4windowing-4.20.7
+git+https://gitlab.freedesktop.org/wlroots/wlr-protocols.git protocols/wlr-protocols
