@@ -10,3 +10,5 @@ aarch64-libxfce4ui cross
 aarch64-libgudev cross
 aarch64-libnotify cross
 aarch64-thunar cross
+meson make
+meson cross make
