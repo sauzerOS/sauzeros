@@ -29,5 +29,6 @@ aarch64-libx11 cross
 aarch64-libxkbfile cross
 aarch64-libxrandr cross
 aarch64-ncurses cross
+aarch64-pulseaudio cross make
 aarch64-sdl2-compat cross
 aarch64-zlib-ng cross
