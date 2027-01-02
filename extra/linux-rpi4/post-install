@@ -3,30 +3,22 @@
 set -e
 
 kernel_pkg=linux-rpi4
-version_file="/var/db/hokuto/installed/$kernel_pkg/version"
-if [ ! -f "$version_file" ]; then
-    echo "Error: $version_file not found."
+manifest="/var/db/hokuto/installed/$kernel_pkg/manifest"
+if [ ! -f "$manifest" ]; then
+    echo "Error: $manifest not found."
     exit 1
 fi
 
-pkgver=$(head -n1 "$version_file" | awk '{print $1}')
-
-# Detect installed sauzerOS kernel release.
-#
-# The package version may be abbreviated, e.g.:
-#   package version: 7.2
-#   kernel release:  7.2.0-sauzerOS
-krel=$(find /usr/lib/modules /lib/modules \
-    -maxdepth 1 \
-    -type d \
-    -name "${pkgver}*-sauzerOS" \
-    2>/dev/null |
-    sed 's|.*/||' |
-    sort -V |
+# Ask the package which kernel it installed. The release is not the package
+# version: its suffix comes from the kernel config (bcm2711_defconfig uses
+# -v8), and the version carries a commit hash.
+krel=$(grep -o 'lib/modules/[^/ ]*/' "$manifest" |
+    cut -d/ -f3 |
+    sort -uV |
     tail -n 1)
 
 if [ -z "$krel" ]; then
-    echo "Error: could not detect installed sauzerOS kernel release for $pkgver."
+    echo "Error: $kernel_pkg lists no kernel modules in $manifest."
     exit 1
 fi
 
