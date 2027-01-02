@@ -1,0 +1,3 @@
+git+https://github.com/fswolf/open-syndicate#tag=v${version}&depth=1
+files/open-syndicate.desktop
+files/syndicate.7z

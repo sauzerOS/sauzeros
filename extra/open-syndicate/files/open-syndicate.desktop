@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Open Syndicate
+GenericName=Syndicate
+Comment=Play Syndicate (your own copy of the game data)
+Exec=open-syndicate /usr/share/open-syndicate/syndicate
+Icon=open-syndicate
+StartupWMClass=open-syndicate
+Terminal=false
+Categories=Game;StrategyGame;

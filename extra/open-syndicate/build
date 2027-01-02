@@ -1,0 +1,25 @@
+#!/bin/bash -e
+
+cargo build --release -p syn-game
+
+install -Dm755 "target/release/open-syndicate" \
+"$1/usr/bin/open-syndicate"
+
+# Desktop entry
+install -Dm644 open-syndicate.desktop \
+"$1/usr/share/applications/open-syndicate.desktop"
+
+# Application icons
+for s in 16 24 32 48 64 128 256 512; do
+install -Dm644 "icon/open-syndicate-$s.png" \
+    "$1/usr/share/icons/hicolor/${s}x${s}/apps/open-syndicate.png"
+done
+
+# Documentation
+install -Dm644 README.md \
+"$1/usr/share/doc/open-syndicate/README.md"
+
+# Game Data
+7z x -psyndicate123 syndicate.7z
+install -d "$1/usr/share/open-syndicate"
+cp -r syndicate "$1/usr/share/open-syndicate/"
